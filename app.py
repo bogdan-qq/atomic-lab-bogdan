@@ -21,11 +21,10 @@ def get_user_status(login_count, days_active):
     else:
         return "new"
 
-# --- Изменение 3: Обработка ошибок (фикс) ---
 def calculate_discount(price, user_level):
     """Бизнес-логика расчета скидки"""
     try:
-        price = float(price)  # Добавлена обработка типов
+        price = float(price)
     except (TypeError, ValueError):
         raise ValueError("Price must be numeric")
     
@@ -38,7 +37,6 @@ def calculate_discount(price, user_level):
     return price * (1 - discount)
 
 def main():
-    # Настройка логирования (новое)
     logging.basicConfig(level=logging.INFO)
     logging.info("System started")
     
@@ -50,7 +48,6 @@ def main():
         final_price = calculate_discount(price, user_data['level'])
         print(f"Final price: ${final_price:.2f}")
         
-        # Демонстрация новой функции
         status = get_user_status(login_count=60, days_active=200)
         print(f"User status: {status}")
         
