@@ -1,17 +1,15 @@
 import json
 import os
-import logging  # Новый импорт
+import logging
 
-# --- Изменение 1: Переименование переменных (рефакторинг) ---
-def validate_user(user_data):  # было: data
+def validate_user(user_data):
     """Валидация данных пользователя"""
-    if not user_data.get('name'):  # было: data
+    if not user_data.get('name'):
         raise ValueError("Name is required")
-    if len(user_data.get('name', '')) < 3:  # было: data
+    if len(user_data.get('name', '')) < 3:
         raise ValueError("Name must be at least 3 characters")
     return True
 
-# --- Изменение 2: Новая функция (фича) ---
 def get_user_status(login_count, days_active):
     """Определяет статус пользователя на основе активности"""
     if login_count > 100 and days_active > 365:
