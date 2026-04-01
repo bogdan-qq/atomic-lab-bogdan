@@ -1,3 +1,4 @@
-flask
-requests
 pytest
+black
+flake8
+pre-commit
